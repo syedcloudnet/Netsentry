@@ -1,0 +1,57 @@
+{
+  "description": "Synthetic example: two Direct Connect paths and one VPN backup advertise the same prefix.",
+  "warning": "Illustrative lab data only. This is not an AWS or customer configuration.",
+  "routes": [
+    {
+      "prefix": "203.0.113.0/24",
+      "next_hop": "192.0.2.1",
+      "neighbor_ip": "192.0.2.1",
+      "neighbor_as": 64512,
+      "weight": 0,
+      "local_pref": 200,
+      "locally_originated": false,
+      "as_path": [64512, 64496],
+      "origin": "igp",
+      "med": 50,
+      "ebgp": true,
+      "igp_metric": 10,
+      "router_id": "10.0.0.1",
+      "valid": true,
+      "source": "DX-PRIMARY"
+    },
+    {
+      "prefix": "203.0.113.0/24",
+      "next_hop": "192.0.2.5",
+      "neighbor_ip": "192.0.2.5",
+      "neighbor_as": 64512,
+      "weight": 0,
+      "local_pref": 100,
+      "locally_originated": false,
+      "as_path": [64512, 64496],
+      "origin": "igp",
+      "med": 100,
+      "ebgp": true,
+      "igp_metric": 20,
+      "router_id": "10.0.0.2",
+      "valid": true,
+      "source": "DX-SECONDARY"
+    },
+    {
+      "prefix": "203.0.113.0/24",
+      "next_hop": "192.0.2.9",
+      "neighbor_ip": "192.0.2.9",
+      "neighbor_as": 64512,
+      "weight": 0,
+      "local_pref": 80,
+      "locally_originated": false,
+      "as_path": [64512, 64496],
+      "origin": "igp",
+      "med": 150,
+      "ebgp": true,
+      "igp_metric": 30,
+      "router_id": "10.0.0.3",
+      "valid": true,
+      "source": "VPN-BACKUP"
+    }
+  ]
+}
